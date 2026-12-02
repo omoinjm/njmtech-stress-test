@@ -38,6 +38,33 @@
     "SANITY_DATASET": "production",
     // Microsoft Clarity project ID (public, not a secret). Empty = Clarity disabled.
     "CLARITY_PROJECT_ID": "zhappyn27v"
+  },
+  // Cloudflare Worker Previews: non-production branches deploy as Previews UNDER THIS SAME Worker
+  // (njmtech-security) via `opennextjs-cloudflare build && wrangler preview`. Previews do NOT inherit
+  // top-level settings, so Preview-safe bindings/vars are restated here. Preview secrets are seeded
+  // from the Previews Base config (`wrangler preview base-config secret ...`, sourced from Infisical dev).
+  // APP_URL is intentionally omitted — each Preview has its own dynamic URL; set it per-branch in
+  // previews.vars (or per Preview) when testing the payment return flow.
+  "preview_urls": true,
+  "previews": {
+    "vars": {
+      "EMAIL_FROM": "NJM Tech Security <security@send.njmtech.co.za>",
+      "EMAIL_REPLY_TO": "",
+      "REPORT_PRICE_CENTS": "49900",
+      "SANITY_PROJECT_ID": "w1uoie7f",
+      "SANITY_DATASET": "production",
+      "CLARITY_PROJECT_ID": ""
+    },
+    // Shared previews DB (the dev D1, already migrated). Bind a branch to a different database_id to isolate it.
+    "d1_databases": [
+      { "binding": "DB", "database_name": "njmtech-security-dev", "database_id": "ccc855d2-0c00-4ff3-b0ba-e1903cf6420a" }
+    ],
+    // Previews bind to the EXISTING (production) Workflows — they do not get Preview-specific Workflows.
+    "workflows": [
+      { "name": "njmtech-security-scan", "binding": "SCAN_WORKFLOW", "class_name": "ScanWorkflow" },
+      { "name": "njmtech-security-load-shard", "binding": "LOAD_SHARD_WORKFLOW", "class_name": "LoadShardWorkflow" }
+    ],
+    "services": [{ "binding": "WORKER_SELF_REFERENCE", "service": "njmtech-security" }]
   }
   // Secrets (Infisical env-vault:/njmtech-security → wrangler secret bulk):
   //   SESSION_SECRET, RESEND_API_KEY, YOCO_SECRET_KEY, YOCO_WEBHOOK_SECRET, ADMIN_EMAILS (kept out of this public repo),

@@ -1,0 +1,15 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "account_id": "c2db456075f9ab9579ff7bb76674a984",
+  // Standalone config used ONLY to run D1 migrations against the shared previews database.
+  // It mirrors `previews.d1_databases` in wrangler.jsonc. Keep database_id in sync with it.
+  // Apply with: pnpm db:migrate:preview  (= wrangler d1 migrations apply PREVIEW_DB --remote --config this-file)
+  "d1_databases": [
+    {
+      "binding": "PREVIEW_DB",
+      "database_name": "njmtech-security-dev",
+      "database_id": "ccc855d2-0c00-4ff3-b0ba-e1903cf6420a",
+      "migrations_dir": "drizzle"
+    }
+  ]
+}
