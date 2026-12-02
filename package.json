@@ -14,6 +14,8 @@
     "db:migrate:remote": "wrangler d1 migrations apply njmtech-security --remote",
     "preview": "opennextjs-cloudflare build && opennextjs-cloudflare preview",
     "deploy": "opennextjs-cloudflare build && opennextjs-cloudflare deploy",
+    "deploy:dev": "opennextjs-cloudflare build && opennextjs-cloudflare deploy --env dev",
+    "db:migrate:dev": "wrangler d1 migrations apply njmtech-security-dev --env dev --remote",
     "cf-typegen": "wrangler types --env-interface CloudflareEnv cloudflare-env.generated.d.ts",
     "build:next": "next build",
     "sanity:seed": "node scripts/sanity-seed.mjs",
